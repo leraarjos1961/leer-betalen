@@ -16,9 +16,9 @@
 :root{color-scheme:light;--ink:#333;--mute:#666;--line:#ccc;--pet:#056181;--teal:#09b9bb;--mint:#82ccb1;--or:#e06025;--peach:#f6d2c0;box-sizing:border-box}
 *,*:before,*:after{box-sizing:inherit}
 html,body{margin:0;background:#fff;color:var(--ink);font:20px/1.45 Calibri,Carlito,"Segoe UI",system-ui,-apple-system,Roboto,sans-serif}
-body{padding:env(safe-area-inset-top) 16px calc(env(safe-area-inset-bottom) + 24px)}
+body{padding:env(safe-area-inset-top) 14px calc(env(safe-area-inset-bottom) + 12px)}
 main{max-width:520px;margin:0 auto}
-header{display:flex;align-items:center;justify-content:space-between;border-bottom:3px solid var(--teal);margin:18px 0 16px;padding-bottom:8px}
+header{display:flex;align-items:center;justify-content:space-between;border-bottom:3px solid var(--teal);margin:10px 0 10px;padding-bottom:6px}
 h1{font-size:1.3rem;font-weight:700;color:var(--pet);margin:0}
 .seg{display:flex;gap:8px;margin:0 0 8px}
 .seg button{flex:1;min-height:48px;border:1px solid var(--pet);background:#fff;color:var(--pet);border-radius:6px;font:inherit;font-weight:700}
@@ -37,6 +37,7 @@ h1{font-size:1.3rem;font-weight:700;color:var(--pet);margin:0}
 .opt.no{border:3px solid var(--or);background:#fcebe2}
 button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid var(--teal);outline-offset:2px}
 .act{min-height:52px;width:100%;margin-top:16px;border:0;border-radius:6px;background:var(--pet);color:#fff;font:inherit;font-weight:700}
+.act.chk{background:var(--mint);color:#1f3d32;border:1px solid #5aa88d}
 .act.sec{background:#fff;color:var(--pet);border:1px solid var(--pet);margin:0;width:auto;padding:0 20px}
 .link{background:none;border:0;color:var(--pet);font:inherit;text-decoration:underline;min-height:44px}
 .fb{min-height:1.5em;margin:14px 0 0;font-weight:700}
@@ -80,8 +81,8 @@ svg.ci,.q svg.ci,.opt svg.ci{width:24px;height:24px}
 @media(prefers-reduced-motion:reduce){.rb.on svg{animation:none}}
 .big{font-weight:700;color:var(--pet);font-variant-numeric:tabular-nums;letter-spacing:.02em;line-height:1.1}
 .nin{width:100%;max-width:340px;font-size:2.2rem;text-align:center;min-height:64px;letter-spacing:.04em}
-.fix{margin-top:16px;border:3px solid var(--pet);background:#e7f5ef;border-radius:6px;padding:16px;text-align:center;display:flex;flex-direction:column;align-items:center;gap:8px}
-.fix .hint{margin:0}
+.fix{margin-top:8px;border:2px solid #1b6b43;background:#eef8f2;border-radius:6px;padding:8px 12px;text-align:center;display:flex;flex-direction:row;flex-wrap:wrap;align-items:center;justify-content:center;gap:10px;color:#1b6b43}
+.fix .hint{margin:0;color:#1b6b43;font-size:.85rem}
 .dot{color:#c8c8c8;font-weight:400}
 .un{font-size:.42em;font-weight:700;color:var(--mute)}
 .un2{font-size:1.4rem;font-weight:700;color:var(--mute)}
@@ -116,10 +117,11 @@ svg.ci,.q svg.ci,.opt svg.ci{width:24px;height:24px}
 .q .sel svg.ar{width:36px;height:20px}
 .q .sel svg.ct{width:46px;height:46px}
 
+.q.cp{min-height:0;padding:10px 14px;gap:0}
 .desc:empty{display:none}
 .fix{grid-column:1/-1}
 .fix svg.cl,.q .fix svg.cl{width:200px;height:200px}
-.fix .big{line-height:1.15}
+.fix .big{line-height:1.05;color:#1b6b43;font-size:1.45rem!important}
 .hw{display:flex;align-items:center;justify-content:center;gap:8px}
 .hw .q{flex:1;padding:10px}
 .arw{width:56px;height:56px;border-radius:50%;border:0;background:var(--pet);color:#fff;flex:none;display:flex;align-items:center;justify-content:center;padding:0;touch-action:manipulation;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
@@ -127,7 +129,10 @@ svg.ci,.q svg.ci,.opt svg.ci{width:24px;height:24px}
 .arw:active{background:#04445a}
 .pt{display:flex;align-items:center;justify-content:center;gap:14px;margin:6px 0 2px;color:var(--pet);font-weight:700;font-size:1.35rem}
 .pt svg{width:38px;height:54px;flex:none}
-.ill{display:flex;justify-content:center;align-items:center;gap:16px;flex-wrap:wrap;padding:14px 0}
+#start{display:flex;flex-direction:column;min-height:calc(100dvh - 390px - env(safe-area-inset-top) - env(safe-area-inset-bottom))}
+@media(max-height:760px){#start .ill img.ico{width:110px;height:110px;border-radius:22px}#start .ill{padding:4px 0}#start .fbkw{padding-top:12px}}
+#start.hide{display:none}
+.ill{display:flex;justify-content:center;align-items:center;gap:16px;flex-wrap:wrap;padding:8px 0;margin-bottom:auto}
 .ill svg.cl{width:170px;height:170px}
 .dgt{background:#056181;color:#fff;font-size:2.6rem;font-weight:700;padding:14px 20px;border-radius:12px;font-variant-numeric:tabular-nums}
 .tiles{display:grid;grid-template-columns:repeat(3,72px);gap:12px;justify-content:center}
@@ -138,14 +143,17 @@ svg.ci,.q svg.ci,.opt svg.ci{width:24px;height:24px}
 @media(max-width:430px){.hr .shp{display:none}}
 
 .ill img.ico{width:170px;height:170px;border-radius:34px;display:block}
-.fbk img.fbimg{height:auto;border-radius:0;max-width:100%}
+.fbk img.fbmail{height:12px;width:auto;display:block;opacity:.92}
+.fbkw{margin-top:auto;padding-top:24px;padding-bottom:6px;display:flex;justify-content:center}
+.fbk{display:inline-flex;align-items:center;gap:8px;text-decoration:none;padding:2px 0}
+.fbk img.fbav{width:30px;height:30px;border-radius:50%;object-fit:cover;display:block}
 </style>
 </head>
 <body>
 <main>
 <header><h1>leer betalen</h1><div class="hr"><button class="snd" id="hm" aria-label="startscherm"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-8 9 8M5 10v10h5v-6h4v6h5V10"/></svg></button><button class="snd" id="sb" aria-label="geluidjes bij juist en fout antwoord"></button><svg class="shp" width="64" height="24" viewBox="0 0 64 24" aria-hidden="true"><circle cx="11" cy="12" r="8" fill="none" stroke="#09b9bb" stroke-width="5"/><rect x="26" y="5" width="14" height="14" fill="#056181"/><path d="M46 20a9 9 0 0 1 18 0z" fill="#e06025"/></svg></div></header>
 <div class="menu" id="md"></div>
-<div id="start"><div class="pt"><svg viewBox="0 0 40 56" aria-hidden="true"><path d="M20 4L5 24h10v28h10V24h10z" fill="#82ccb1" stroke="#82ccb1" stroke-width="4" stroke-linejoin="round"/></svg><span>kies je oefening</span></div><div class="ill" id="ill"><img class="ico" src="icon-512.png" alt=""></div><div class="fbkw"><a class="fbk" href="mailto:leraarjos1961@gmail.com?subject=feedback%20leer%20betalen" aria-label="feedback sturen"><img class="fbimg" src="feedback.png" alt="feedback? mail: leraarjos1961@gmail.com" style="width:328px"></a></div></div>
+<div id="start"><div class="pt"><svg viewBox="0 0 40 56" aria-hidden="true"><path d="M20 4L5 24h10v28h10V24h10z" fill="#82ccb1" stroke="#82ccb1" stroke-width="4" stroke-linejoin="round"/></svg><span>kies je oefening</span></div><div class="ill" id="ill"><img class="ico" src="icon-512.png" alt=""></div><div class="fbkw"><a class="fbk" href="mailto:leraarjos1961@gmail.com?subject=feedback%20leer%20betalen" aria-label="feedback sturen"><img class="fbav" src="avatar-mono.png" alt="" width="30" height="30"><img class="fbmail" src="email-fbk.png" alt="leraarjos1961@gmail.com"></a></div></div>
 <div id="ex" class="hide"><div class="seg" id="lv" role="group" aria-label="niveau"></div><p class="desc" id="desc"></p><p class="score" id="score"></p><div class="q" id="q"></div><p class="ask" id="ask"></p><div id="opts"></div><p class="fb" id="fb" aria-live="polite"></p><button class="act hide" id="next">volgende</button></div>
 </main>
 <script>
@@ -220,7 +228,7 @@ const ARROW='<svg class="ar" viewBox="0 0 48 24" fill="none" stroke="#056181" st
 const CE=(x,y,r)=>`<circle cx="${x}" cy="${y}" r="${r}"/><text x="${x}" y="${y+4}" text-anchor="middle" font-size="${r}">€</text>`;
 const NOTEI=(x,y,w,h)=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="3"/><circle cx="${x+w/2}" cy="${y+h/2}" r="${Math.round(Math.min(w,h)*.22)}"/><path d="M${x+4} ${y+4}h${Math.round(w*.14)}M${x+w-4-Math.round(w*.14)} ${y+h-4}h${Math.round(w*.14)}"/>`;
 const MODES=[["euros","euro's",NOTEI(27,5,34,22)+CE(18,23,13)],
-["tellen","euro's tellen",CE(12,20,11)+'<path d="M29 20h10M34 15v10"/>'+NOTEI(43,10,19,19)],
+["tellen","euro's tellen",CE(11,22,9)+'<path d="M25.5 22h6M28.5 19v6"/><g transform="translate(36.5 13.75) scale(.75)">'+NOTEI(0,0,34,22)+'</g>'],
 ["betalen","betalen",`${CE(46,11,8)}<path d="M3 24h9v14H3zM12 26l10-3h14a3 3 0 0 1 0 6H26M12 36h14l18-8a3 3 0 0 0-3-5"/>`],
 ["wissel","wisselgeld",`${CE(46,20,13)}<path d="M30 20H6M15 11l-9 9 9 9"/>`],
 ["kasticket","kasticket",`<path d="M18 3h28v34l-4-3-5 3-5-3-5 3-5-3-4 3V3z"/><path d="M24 11h16M24 18h16M24 25h9"/>`],
@@ -240,9 +248,9 @@ function speak(txt,cb){try{const sp=speechSynthesis;sp.cancel();const u=new Spee
  const v=vs.find(v=>/^nl[-_]BE/i.test(v.lang))||vs.find(v=>/^nl/i.test(v.lang));if(v){u.voice=v;u.lang=v.lang}else u.lang="nl-BE";u.rate=.5;if(cb){u.onend=cb;u.onerror=cb}sp.speak(u)}catch(e){cb&&cb()}}
 function finish(ok,extra,el){done=true;total++;if(ok)good++;const fb=$("fb");fb.className="fb "+(ok?"ok":"no");
  fb.textContent=ok?"✓ Juist.":"Niet juist. "+(extra||"");beep(ok);fx(ok,el);score();$("next").classList.remove("hide");$("next").focus()}
-function addChk(o,fn){const b=document.createElement("button");b.className="act";b.textContent="controleer";b.onclick=()=>{if(!done)fn(b)};o.appendChild(b);return b}
+function addChk(o,fn){const b=document.createElement("button");b.className="act chk";b.textContent="controleer";b.onclick=()=>{if(!done)fn(b)};o.appendChild(b);return b}
 function fix(o,amt,extra){const d=document.createElement("div");d.className="fix";
- d.innerHTML=(extra||"")+`<div class="hint">juist is</div><div class="big" style="font-size:3.6rem">${fmtE(amt,1)}</div><button class="ic" aria-label="Luister">${EAR}</button>`;
+ d.innerHTML=(extra||"")+`<div class="hint">juist is</div><div class="big">${fmtE(amt,1)}</div><button class="ic" aria-label="Luister">${EAR}</button>`;
  o.appendChild(d);d.querySelector("button").onclick=()=>speak(spoken(amt));d.scrollIntoView({block:"nearest",behavior:"smooth"})}
 function typeUi(o,amt,two){o.innerHTML=`<div class="typ"><span>€</span><label>euro<input id="be" style="width:5.5ch" inputmode="numeric" maxlength="4" autocomplete="off"></label>${two?'<span>,</span><label>cent<input id="bc" inputmode="numeric" maxlength="2" autocomplete="off"></label>':""}</div>`;
  const ins=[...o.querySelectorAll("input")];ins.forEach(i=>i.oninput=()=>i.value=i.value.replace(/\D/g,""));
@@ -279,7 +287,7 @@ function betalen(){const amt=amtPay(),lis=Math.random()<.5;$("q").innerHTML=lis?
  if(lis){$("pl").onclick=()=>speak(spoken(amt));setTimeout(()=>speak(spoken(amt)),150)}
  $("ask").textContent="Betaal het bedrag.";layUi($("opts"),amt,TP[lvl])}
 /* 4 kasticket en 5 winkelen */
-function genPrice(){return lvl==1?(1+rnd(4))*100:lvl==2?(1+rnd(9))*100:lvl==3?(1+rnd(15))*50:lvl==4?(6+rnd(94))*10:rnd(20)*100+pick([25,29,49,50,59,69,75,79,89,90,95,99])}
+function genPrice(){return lvl==1?(1+rnd(2))*100:lvl==2?(1+rnd(5))*100:lvl==3?(1+rnd(8))*50:lvl==4?(3+rnd(48))*10:rnd(10)*100+pick([25,29,49,50,59,69,75,79,89,90,95,99])}
 const KEYS=[...Array(36).keys()];
 function answer(amt){const o=$("opts");if(Math.random()<.5){$("ask").textContent="Typ het totaal.";typeUi(o,amt,lvl>2)}else{$("ask").textContent="Leg het totaal.";layUi(o,amt,TP[lvl])}}
 function kasticket(){const n=[3,4,4,5,5][lvl-1],ks=shuf(KEYS).slice(0,n),ps=ks.map(genPrice);
@@ -297,7 +305,7 @@ function showStart(){try{if(typeof stopRec=="function")stopRec();speechSynthesis
  $("ex").classList.add("hide");$("start").classList.remove("hide");[...$("md").children].forEach(b=>b.setAttribute("aria-pressed","false"))}
 function showEx(){$("start").classList.add("hide");$("ex").classList.remove("hide")}
 $("hm").onclick=showStart;
-function newQ(){done=false;$("fb").textContent="";$("fb").className="fb";$("next").classList.add("hide");const o=$("opts");o.innerHTML="";o.className="";RUN[mode]();score()}
+function newQ(){done=false;$("fb").textContent="";$("fb").className="fb";$("next").classList.add("hide");const o=$("opts");o.innerHTML="";o.className="";$("q").className="q"+(mode=="euros"||mode=="betalen"?" cp":"");RUN[mode]();score()}
 function score(){$("score").textContent=total?`juist: ${good} van ${total}`:""}
 function setState(l,m){showEx();lvl=l;mode=m;good=0;total=0;lastV=null;save();$("lv").style.display=mode=="euros"?"none":"";
  [...$("lv").children].forEach((b,i)=>b.setAttribute("aria-pressed",i+1==lvl));
