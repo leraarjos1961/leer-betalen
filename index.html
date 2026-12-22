@@ -290,10 +290,12 @@ function betalen(){const amt=amtPay(),lis=Math.random()<.5;$("q").innerHTML=lis?
 function genPrice(){return lvl==1?(1+rnd(2))*100:lvl==2?(1+rnd(5))*100:lvl==3?(1+rnd(8))*50:lvl==4?(3+rnd(48))*10:rnd(10)*100+pick([25,29,49,50,59,69,75,79,89,90,95,99])}
 const KEYS=[...Array(36).keys()];
 function answer(amt){const o=$("opts");if(Math.random()<.5){$("ask").textContent="Typ het totaal.";typeUi(o,amt,lvl>2)}else{$("ask").textContent="Leg het totaal.";layUi(o,amt,TP[lvl])}}
-function kasticket(){const n=[3,4,4,5,5][lvl-1],ks=shuf(KEYS).slice(0,n),ps=ks.map(genPrice);
- $("q").innerHTML=`<div class="bon">${ks.map((k,i)=>`<div class="br">${GI[k]}<span class="dots"></span><b>${fmtE(ps[i],1)}</b></div>`).join("")}<div class="br tot"><span>totaal</span><span class="dots"></span><b>€ ?</b></div></div>`;answer(sum(ps))}
-function winkelen(){const n=[6,7,8,8,8][lvl-1],m=[3,4,5,5,5][lvl-1],ks=shuf(KEYS).slice(0,n),ps=ks.map(genPrice),ix=shuf([...ks.keys()]).slice(0,m).sort((a,b)=>a-b);
- $("q").innerHTML=`<div class="cards">${ks.map((k,i)=>`<div class="card">${GI[k]}<div class="pr">${fmtE(ps[i],1)}</div></div>`).join("")}</div><div class="sel">${ix.map(i=>GI[ks[i]]).join("")}${ARROW}${CART}</div>`;answer(sum(ix.map(i=>ps[i])))}
+/* niveau 4 en 5: ook ronde bedragen */
+function prijzen(n){if(lvl<4)return Array.from({length:n},genPrice);const r=Math.round(n*.4);return shuf(Array.from({length:n},(_,i)=>i<r?(1+rnd(lvl==4?5:9))*100:genPrice()))}
+function kasticket(){const n=[3,4,4,5,5][lvl-1],ks=shuf(KEYS).slice(0,n),ps=prijzen(n);
+ $("q").innerHTML=`<div class="bon">${ks.map((k,i)=>`<div class="br">${GI[k]}<span class="dots"></span><b>${fmtE(ps[i],lvl<4)}</b></div>`).join("")}<div class="br tot"><span>totaal</span><span class="dots"></span><b>€ ?</b></div></div>`;answer(sum(ps))}
+function winkelen(){const n=[6,7,8,8,8][lvl-1],m=lvl<3?lvl+2:3+rnd(3),ks=shuf(KEYS).slice(0,n),ps=prijzen(n),ix=shuf([...ks.keys()]).slice(0,m).sort((a,b)=>a-b);
+ $("q").innerHTML=`<div class="cards">${ks.map((k,i)=>`<div class="card">${GI[k]}<div class="pr">${fmtE(ps[i],lvl<4)}</div></div>`).join("")}</div><div class="sel">${ix.map(i=>GI[ks[i]]).join("")}${ARROW}${CART}</div>`;answer(sum(ix.map(i=>ps[i])))}
 /* 6 wisselgeld */
 const NT=[0,[500,1000],[500,1000,2000],[500,1000,2000,5000],[500,1000,2000,5000,10000],[500,1000,2000,5000,10000,50000]];
 const TW=[0,[1,2,5,10,20,50,100,200,500],[1,2,5,10,20,50,100,200,500,1000],[1,2,5,10,20,50,100,200,500,1000,2000],[1,2,5,10,20,50,100,200,500,1000,2000,5000],[1,2,5,10,20,50,100,200,500,1000,2000,5000,10000,20000]];
