@@ -147,11 +147,92 @@ svg.ci,.q svg.ci,.opt svg.ci{width:24px;height:24px}
 .fbkw{margin-top:auto;padding-top:24px;padding-bottom:6px;display:flex;justify-content:center}
 .fbk{display:inline-flex;align-items:center;gap:8px;text-decoration:none;padding:2px 0}
 .fbk img.fbav{width:30px;height:30px;border-radius:50%;object-fit:cover;display:block}
+
+/* v2: compacte kop, liggende modus */
+header{justify-content:flex-start;gap:8px}
+h1{min-width:0;line-height:1.15}
+#hm,#rot{width:46px;height:46px;flex:none;display:flex;align-items:center;justify-content:center;padding:0;border-radius:8px}
+#hm{background:var(--pet);border:0;color:#fff}
+#rot{margin-left:auto;background:#fff;border:1px solid var(--pet);color:#000}
+#chip{display:none;flex-direction:column;align-items:center;background:var(--mint);color:#10372a;border-radius:8px;padding:2px 8px;min-width:0;font-size:.72rem;font-weight:700;line-height:1.1;text-align:center}
+#chip svg{width:42px!important;height:26px;fill:none;stroke:currentColor;stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round}
+#chip svg text{fill:currentColor;stroke:none;font-family:Calibri,Carlito,sans-serif}
+#chip svg g{fill:currentColor!important}
+#chip svg [fill="#fff"]{fill:currentColor}
+.inex #chip{display:flex}
+.inex #md{display:none}
+#next{scroll-margin-bottom:calc(env(safe-area-inset-bottom) + 14px)}
+#turn{display:none;background:var(--peach);border-radius:8px;padding:8px 12px;margin:0 0 10px;text-align:center}
+@media(orientation:portrait){.wide #turn{display:block}}
+@media(orientation:landscape){
+.wide main{max-width:1200px}
+.wide header{margin:6px 0 10px;padding-bottom:6px}
+.wide #md{grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
+.wide #start{min-height:0}
+.wide .ill img.ico{width:110px;height:110px}
+.wide #ex:not(.hide){display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-rows:repeat(7,auto) 1fr;column-gap:24px;align-content:start}
+.wide #lv,.wide #desc,.wide #score{grid-column:1/-1}
+.wide #q{grid-column:1;grid-row:4/span 5;align-self:start}
+.wide #ask,.wide #opts,.wide #fb,.wide #next{grid-column:2;min-width:0}
+.wide #ask{grid-row:4;margin-top:0}
+.wide #opts{grid-row:5}
+.wide #fb{grid-row:6;margin-top:8px}
+.wide #next{grid-row:7;margin-top:8px}
+.wide .opt{min-height:64px}
+}
+@media(orientation:landscape) and (min-width:1400px) and (min-height:750px){.wide main{zoom:1.3}}
+
+/* v3: fijnere bovenbalk */
+header{gap:16px}
+h1{margin:0;flex:0 1 auto}
+#hm,#rot{width:36px;height:36px;min-width:36px;min-height:36px;border-radius:7px}
+#hm svg{width:27px;height:27px}
+#chip{flex-direction:row;gap:5px;height:36px;padding:0 8px;flex:0 0 auto;color:var(--pet);font-size:.75rem;white-space:nowrap}
+.inex #chip{display:flex}
+#chip svg{width:34px!important;height:24px;flex:none}
+#side{margin-left:auto;display:flex;align-items:center;gap:14px;flex:none}
+#side .shp{display:block}
+#rot{margin:0;color:var(--pet);border:3px solid var(--teal)}
+#rot svg{width:22px;height:24px}
+@media(max-width:600px){
+#side{flex-direction:column-reverse;align-items:flex-end;gap:3px}
+#side .shp{width:36px;height:14px}
+.inex header{margin-left:-6px;margin-right:-6px}
+.inex h1{font-size:1.1rem}
+}
+
+/* v4: volledig scherm */
+#fs{display:none;width:36px;height:36px;padding:0;border:0;background:none;color:var(--or);align-items:center;justify-content:center;flex:none}
+@media(orientation:landscape){.wide #fs.can{display:flex}}
+
+/* v5 */
+#rot{border:0;background:none}
+#fs{color:var(--teal)}
+.inex #chip{color:#fff}
+.act.chk{color:#fff}
+@media(orientation:landscape){
+.wide main{display:flex;flex-direction:column;min-height:calc(100dvh - 24px - env(safe-area-inset-top) - env(safe-area-inset-bottom))}
+.wide #start:not(.hide){flex:1 0 auto}
+}
+@media(orientation:landscape) and (min-width:1400px) and (min-height:750px){.wide main{min-height:calc((100dvh - 24px)/1.3)}}
+ 
+/* hoeveel kost...? */
+.q .hk{display:flex;align-items:center;justify-content:center;gap:14px;width:100%;margin-bottom:10px}
+.q .hk>svg{width:140px;height:140px;flex:none}
+.ptk{position:relative;font-weight:700;font-size:1.9rem;white-space:nowrap;font-variant-numeric:tabular-nums;color:#222}
+.ptk.win{background:#ffe45c;border:2px solid #d9b800;border-radius:6px;padding:8px 14px;box-shadow:0 3px 0 #d9b800}
+.ptk.kle{background:#fbf3e4;padding:8px 14px 8px 30px;clip-path:polygon(18px 0,100% 0,100% 100%,18px 100%,0 50%)}
+.ptk.kle:before{content:"";position:absolute;left:11px;top:50%;width:9px;height:9px;margin-top:-4.5px;border-radius:50%;background:#fff;border:2px solid #8a6d45}
+.hang{display:flex;flex-direction:column;align-items:center;filter:drop-shadow(0 2px 2px rgba(0,0,0,.25))}
+.hang svg{width:30px;height:22px}
+#ask .nw{white-space:nowrap}
+.q.cp .fix{margin:0}
 </style>
 </head>
 <body>
 <main>
-<header><h1>leer betalen</h1><div class="hr"><button class="snd" id="hm" aria-label="startscherm"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-8 9 8M5 10v10h5v-6h4v6h5V10"/></svg></button><button class="snd" id="sb" aria-label="geluidjes bij juist en fout antwoord"></button><svg class="shp" width="64" height="24" viewBox="0 0 64 24" aria-hidden="true"><circle cx="11" cy="12" r="8" fill="none" stroke="#09b9bb" stroke-width="5"/><rect x="26" y="5" width="14" height="14" fill="#056181"/><path d="M46 20a9 9 0 0 1 18 0z" fill="#e06025"/></svg></div></header>
+<header><button class="snd" id="hm" aria-label="startscherm"><svg width="26" height="26" viewBox="0 0 24 24" fill="#fff" aria-hidden="true"><path d="M12 2L1 12h3v10h6v-6h4v6h6V12h3z"/></svg></button><h1>leer betalen</h1><div id="chip"></div><div id="side"><button type="button" id="fs"></button><button class="snd" id="rot"></button><svg class="shp" width="64" height="24" viewBox="0 0 64 24" aria-hidden="true"><circle cx="11" cy="12" r="8" fill="none" stroke="#09b9bb" stroke-width="5"/><rect x="26" y="5" width="14" height="14" fill="#056181"/><path d="M46 20a9 9 0 0 1 18 0z" fill="#e06025"/></svg></div></header>
+<p id="turn">Draai je toestel een kwartslag.</p>
 <div class="menu" id="md"></div>
 <div id="start"><div class="pt"><svg viewBox="0 0 40 56" aria-hidden="true"><path d="M20 4L5 24h10v28h10V24h10z" fill="#82ccb1" stroke="#82ccb1" stroke-width="4" stroke-linejoin="round"/></svg><span>kies je oefening</span></div><div class="ill" id="ill"><img class="ico" src="icon-512.png" alt=""></div><div class="fbkw"><a class="fbk" href="mailto:leraarjos1961@gmail.com?subject=feedback%20leer%20betalen" aria-label="feedback sturen"><img class="fbav" src="avatar-mono.png" alt="" width="30" height="30"><img class="fbmail" src="email-fbk.png" alt="leraarjos1961@gmail.com"></a></div></div>
 <div id="ex" class="hide"><div class="seg" id="lv" role="group" aria-label="niveau"></div><p class="desc" id="desc"></p><p class="score" id="score"></p><div class="q" id="q"></div><p class="ask" id="ask"></p><div id="opts"></div><p class="fb" id="fb" aria-live="polite"></p><button class="act hide" id="next">volgende</button></div>
@@ -223,6 +304,24 @@ const GI=[
 '<svg viewBox="0 0 48 48"><rect x="19" y="2" width="12" height="5" rx="2" fill="#3f8f35"/><rect x="18" y="6" width="12" height="6" fill="#3f8f35"/><rect x="13" y="11" width="22" height="33" rx="7" fill="#f6d93a"/><rect x="16" y="14" width="3" height="27" rx="1.5" fill="#fbe97a"/><rect x="17" y="22" width="14" height="13" rx="2" fill="#fff"/><circle cx="24" cy="28.5" r="3.4" fill="#09b9bb"/></svg>',
 '<svg viewBox="0 0 48 48"><rect x="5" y="15" width="38" height="24" rx="5" fill="#f6d93a"/><rect x="5" y="15" width="38" height="9" rx="5" fill="#4fa646"/><rect x="5" y="21" width="38" height="3" fill="#4fa646"/><g fill="#e0b800"><ellipse cx="14" cy="32" rx="2.4" ry="1.8"/><ellipse cx="25" cy="34" rx="2.4" ry="1.8"/><ellipse cx="34" cy="31" rx="2.4" ry="1.8"/><ellipse cx="20" cy="29" rx="1.8" ry="1.4"/></g></svg>'
 ];
+/* kleding (alleen voor hoeveel kost...?) */
+const KL=[
+'<svg viewBox="0 0 48 48"><path d="M12 5h24l4 39H29l-5-25-5 25H8z" fill="#3b6ea8"/><path d="M12 5h24l.6 6H11.4z" fill="#2b5585"/><path d="M24 11v8M14 12q0 5-4 6M34 12q0 5 4 6" fill="none" stroke="#a9c8ea" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>',
+'<svg viewBox="0 0 48 48"><path d="M17 6L4 14l5 10 5-3v22h20V21l5 3 5-10-13-8c-1 4-4 6-7 6s-6-2-7-6z" fill="#e85d8a"/><path d="M17 7c1 4 4 6 7 6s6-2 7-6" fill="none" stroke="#b93b66" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>',
+'<svg viewBox="0 0 48 48"><path d="M16 6L7 11 2 38l8 2 4-18v21h20V22l4 18 8-2-5-27-9-5c-1 3-4 5-8 5s-7-2-8-5z" fill="#2f9e6e"/><path d="M14 39h20M3 34l8 2M45 34l-8 2M16 7c1 3 4 5 8 5s7-2 8-5" fill="none" stroke="#1f7450" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><path d="M16 25l4-4 4 4 4-4 4 4" fill="none" stroke="#d6f3e6" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>',
+'<svg viewBox="0 0 48 48"><path d="M15 5L7 11 3 39l8 2 3-18v21h20V23l3 18 8-2-4-28-8-6z" fill="#c2571f"/><path d="M15 5l9 11 9-11-4-2H19z" fill="#8f3d12"/><path d="M24 16v28" fill="none" stroke="#5e2708" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><g fill="#fbe3c4"><circle cx="27.5" cy="22" r="1.6"/><circle cx="27.5" cy="29" r="1.6"/><circle cx="27.5" cy="36" r="1.6"/></g><path d="M16 33h5M31 33h2" fill="none" stroke="#5e2708" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>',
+'<svg viewBox="0 0 48 48"><path d="M17 4h4c0 3 6 3 6 0h4l-1 15 11 25H7l11-25z" fill="#8b4fb8"/><path d="M17.5 18h13l.8 4H16.7z" fill="#5f2f86"/><g fill="#e3c8f5"><circle cx="18" cy="32" r="1.5"/><circle cx="28" cy="29" r="1.5"/><circle cx="24" cy="38" r="1.5"/><circle cx="33" cy="38" r="1.5"/><circle cx="15" cy="40" r="1.5"/></g></svg>',
+'<svg viewBox="0 0 48 48"><path d="M15 10h18l10 32H5z" fill="#d93c32"/><rect x="14" y="8" width="20" height="6" rx="2" fill="#9e241d"/><path d="M19 15l-5 27M24 15v27M29 15l5 27" fill="none" stroke="#f08078" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>',
+'<svg viewBox="0 0 48 48"><path d="M16 5L7 10 3 36l8 2 3-18v24h20V20l3 18 8-2-4-26-9-5z" fill="#a9d3f5"/><path d="M16 5l8 8 8-8-3-2H19z" fill="#eaf5ff"/><path d="M16 5l5 11 3-3 3 3 5-11M24 13v31" fill="none" stroke="#4a86b8" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/><g fill="#1f4e74"><circle cx="24" cy="21" r="1.4"/><circle cx="24" cy="28" r="1.4"/><circle cx="24" cy="35" r="1.4"/></g><path d="M17 23h5v6h-5z" fill="none" stroke="#4a86b8" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>',
+'<svg viewBox="0 0 48 48"><path d="M4 12h11c1 5 5 7 10 9 6 1 9 3 9 7v2H4z" fill="#7fa3c4"/><rect x="3" y="28" width="32" height="5" rx="2" fill="#dfe6ee"/><path d="M13 23h11c1 5 5 7 10 9 7 1 11 3 11 8v2H13z" fill="#056181"/><rect x="12" y="39" width="34" height="6" rx="2.5" fill="#f4f6f8" stroke="#8796a5"/><path d="M24 28l-4 3M28 30l-4 3" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>',
+'<svg viewBox="0 0 48 48"><path d="M6 5h14v25l8 5c3 2 3 4 3 7H6z" fill="#8a5a2e"/><path d="M20 9h14v25l8 4c3 2 3 3 3 6H20z" fill="#a8713c"/><rect x="20" y="9" width="14" height="5" fill="#6e4524"/><rect x="6" y="5" width="14" height="4" fill="#6e4524"/><path d="M20 43h25v3H20z" fill="#3d2712"/></svg>',
+'<svg viewBox="0 0 48 48"><path d="M7 5h12v22l-7 10c-3 4-10 2-9-4 0-3 4-6 4-9z" fill="#f2a526"/><path d="M27 8h12v22l-8 11c-4 5-12 1-10-5 1-3 6-7 6-10z" fill="#f6c14e"/><path d="M8 10h10M8 15h10M28 13h10M28 18h10" fill="none" stroke="#d93c32" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg>',
+'<svg viewBox="0 0 48 48"><path d="M9 33c0-15 6-22 15-22s15 7 15 22z" fill="#d93c32"/><circle cx="24" cy="10" r="6" fill="#f4f6f8"/><rect x="7" y="32" width="34" height="10" rx="3" fill="#a52a22"/><path d="M13 34v6M19 34v6M25 34v6M31 34v6M36 34v6" fill="none" stroke="#d9655d" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>',
+'<svg viewBox="0 0 48 48"><path d="M10 9c8-6 20-6 28 0l-3 9c-6-4-16-4-22 0z" fill="#09b9bb"/><path d="M27 16h10l3 26H29z" fill="#056181"/><path d="M14 17h10l-2 20H11z" fill="#09b9bb"/><path d="M29 30h10M29 36h10M13 27h10M12 32h10" fill="none" stroke="#d6f3f3" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M11 38v5M15 38v5M19 38v5M31 43v4M35 43v4M39 43v4" fill="none" stroke="#056181" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>',
+'<svg viewBox="0 0 48 48"><g transform="rotate(-10 14 26)"><path d="M7 40V22c-6-5-3-10 2-5V13c0-7 14-7 14 0v27z" fill="#5b4a9e"/><rect x="6" y="36" width="18" height="8" rx="2" fill="#3d3170"/></g><g transform="rotate(10 34 26)"><path d="M41 40V22c6-5 3-10-2-5V13c0-7-14-7-14 0v27z" fill="#7562bd"/><rect x="24" y="36" width="18" height="8" rx="2" fill="#3d3170"/></g></svg>',
+'<svg viewBox="0 0 48 48"><path d="M8 31c0-13 7-19 16-19s15 6 15 17v2z" fill="#056181"/><path d="M27 31c8-3 16-1 19 4 0 3-10 3-19-1z" fill="#04445a"/><circle cx="24" cy="12" r="2.5" fill="#04445a"/><path d="M24 13c-4 4-6 10-6 18M24 13c5 4 7 10 7 17" fill="none" stroke="#5aa3bd" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>',
+'<svg viewBox="0 0 48 48"><path d="M11 10h26l5 27-14 3-4-17-4 17-14-3z" fill="#82a84a"/><path d="M11 10h26l1 6H10z" fill="#5f7f31"/><path d="M24 16v7M22 16l-2 7M26 16l2 7" fill="none" stroke="#f4f6f8" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>'
+];
 const CART='<svg class="ct" viewBox="0 0 48 48" fill="none" stroke="#056181" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h7l5 22h22l5-16H13"/><circle cx="19" cy="40" r="3" fill="#056181"/><circle cx="35" cy="40" r="3" fill="#056181"/></svg>';
 const ARROW='<svg class="ar" viewBox="0 0 48 24" fill="none" stroke="#056181" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h38M32 3l10 9-10 9"/></svg>';
 const CE=(x,y,r)=>`<circle cx="${x}" cy="${y}" r="${r}"/><text x="${x}" y="${y+4}" text-anchor="middle" font-size="${r}">€</text>`;
@@ -234,7 +333,7 @@ const MODES=[["euros","euro's",NOTEI(27,5,34,22)+CE(18,23,13)],
 ["kasticket","kasticket",`<path d="M18 3h28v34l-4-3-5 3-5-3-5 3-5-3-4 3V3z"/><path d="M24 11h16M24 18h16M24 25h9"/>`],
 ["winkelen","winkelen",`<path d="M10 14l4-9h36l4 9M10 14q5.5 7 11 0q5.5 7 11 0q5.5 7 11 0q5.5 7 11 0"/><path d="M14 22v16h36V22"/><rect x="27" y="27" width="10" height="11"/>`]];
 let S;try{S=JSON.parse(localStorage.getItem("geld-app"))}catch(e){}
-let snd=!(S&&S.snd===false),lvl=Math.min(5,(S&&S.lvl)||1),mode=(S&&MODES.some(m=>m[0]==S.mode)&&S.mode)||"euros",good=0,total=0,done=false,lastV=null;
+let snd=true,lvl=Math.min(5,(S&&S.lvl)||1),mode=(S&&MODES.some(m=>m[0]==S.mode)&&S.mode)||"euros",good=0,total=0,done=false,lastV=null;
 function save(){try{localStorage.setItem("geld-app",JSON.stringify({lvl,mode,snd}))}catch(e){}}
 let ac;
 function tone(f,t0,d,type,g){const o=ac.createOscillator(),v=ac.createGain();o.type=type;o.frequency.value=f;v.gain.setValueAtTime(0,t0);v.gain.linearRampToValueAtTime(g,t0+.02);v.gain.exponentialRampToValueAtTime(.001,t0+d);o.connect(v);v.connect(ac.destination);o.start(t0);o.stop(t0+d+.05)}
@@ -262,8 +361,38 @@ function layUi(o,amt,tray){const W=[];o.innerHTML=`<div class="wal" id="wal" ari
  tray.forEach(v=>{const b=document.createElement("button");b.className="tb";b.setAttribute("aria-label",iname(v));b.innerHTML=item(v,.85);b.onclick=()=>{if(!done){W.push(v);draw()}};$("tr").appendChild(b)});draw();
  addChk(o,b=>{if(!W.length){$("fb").className="fb no";$("fb").textContent="Leg eerst geld.";return}
   const s=sum(W),ok=s===amt;b.classList.add("hide");finish(ok,"",$("q"));if(!ok)fix(o,amt,`<div class="hint">jij legde ${fmtE(s,1)}</div>`);setTimeout(()=>speak(spoken(amt)),snd?900:0)})}
-/* 1 euro's */
-function euros(){let v;do{v=pick(ALL)}while(v===lastV);lastV=v;const lis=Math.random()<.5;
+/* 1b hoeveel kost...? (volgorde = volgorde van GI en KL; * = meervoud) */
+const HKW=[["deze appel",[45,55,65]],["dit brood",[245,289,320]],["deze melk",[109,119,135]],["deze kaas",[389,425,479]],["deze banaan",[30,35,40]],["deze wortel",[15,20,25]],["*deze eieren",[279,299,349]],["deze fles water",[55,65,79]],["deze shampoo",[249,295,349]],["deze wc-rol",[45,49,55]],["deze koffie",[549,599,679]],["deze sinaasappel",[55,60,70]],["deze tomaat",[35,45,50]],["deze aardappel",[20,25,30]],["deze ui",[20,25,30]],["deze paprika",[99,110,129]],["deze komkommer",[89,99,119]],["*deze druiven",[249,279,329]],["deze peer",[50,55,65]],["deze citroen",[45,50,60]],["*deze aardbeien",[299,349,399]],["deze broccoli",[149,169,199]],["deze vis",[549,649,725]],["deze kippenbout",[199,249,279]],["deze yoghurt",[119,139,165]],["deze boter",[279,329,359]],["deze chocolade",[199,229,279]],["deze koek",[95,125,150]],["*deze cornflakes",[249,275,329]],["deze soep",[165,185,219]],["deze confituur",[219,239,289]],["dit fruitsap",[169,189,225]],["dit wasmiddel",[799,899,1049]],["deze zeep",[99,129,149]],["dit afwasmiddel",[179,199,239]],["deze spons",[69,79,95]]];
+const HKK=[["deze broek",[2999,3995,4999]],["dit T-shirt",[799,999,1295]],["deze trui",[2495,2999,3950]],["deze jas",[6995,7999,8950]],["deze jurk",[2999,3499,3995]],["deze rok",[1999,2495,2999]],["dit hemd",[1999,2500,2995]],["*deze schoenen",[4999,5995,6999]],["*deze laarzen",[6999,7995,8999]],["*deze sokken",[499,599,750]],["deze muts",[750,999,1295]],["deze sjaal",[999,1295,1599]],["*deze handschoenen",[995,1299,1550]],["deze pet",[899,1199,1495]],["deze short",[1499,1999,2250]]];
+const euroCent=c=>{const e=(c/100)|0,r=c%100;return [e?wn(e)+" euro":"",r?w99(r)+" cent":""].filter(Boolean).join(" en ")};
+const euroCentTxt=c=>{const e=(c/100)|0,r=c%100;return [e?e+" euro":"",r?r+" cent":""].filter(Boolean).join(" en ")};
+const MIC='<svg viewBox="0 0 80 80" aria-hidden="true"><circle cx="40" cy="40" r="37" fill="#fff" stroke="#d93c32" stroke-width="4"/><circle cx="40" cy="40" r="24" fill="#d93c32"/></svg>';
+const STOP='<svg viewBox="0 0 80 80" aria-hidden="true"><circle cx="40" cy="40" r="37" fill="#d93c32"/><rect x="27" y="27" width="26" height="26" rx="4" fill="#fff"/></svg>';
+let REC=null,qid=0,hkBag=[],hkLast="";
+function stopRec(){qid++;const r=REC;REC=null;if(r){clearTimeout(r.t);try{r.mr.onstop=null;r.mr.stop()}catch(e){}r.st.getTracks().forEach(t=>t.stop())}}
+function hoeveel(){let it,kled,i;do{kled=Math.random()<.4;const L=kled?HKK:HKW;i=rnd(L.length);it=L[i]}while(it[0]===hkLast);hkLast=it[0];
+ const my=qid,mv=it[0][0]=="*",naam=mv?it[0].slice(1):it[0],amt=pick(it[1]),vraag=`Hoeveel ${mv?"kosten":"kost"} ${naam}?`;
+ const tag=kled?`<div class="hang"><svg viewBox="0 0 30 22" aria-hidden="true"><path d="M2 21C4 2 22-4 28 12" fill="none" stroke="#8a6d45" stroke-width="2"/></svg><div class="ptk kle">${fmtE(amt,1)}</div></div>`:`<div class="ptk win">${fmtE(amt,1)}</div>`;
+ $("q").innerHTML=`<div class="hk">${(kled?KL:GI)[i]}${tag}</div>${LB}`;
+ $("ask").textContent=vraag;$("pl").onclick=()=>{if(!REC)speak(vraag)};setTimeout(()=>{if(my===qid)speak(vraag)},150);
+ const o=$("opts");o.innerHTML=`<div class="rec"><button type="button" class="rb" id="rb" aria-label="opnemen">${MIC}</button></div>`;
+ const rb=$("rb");let busy=false;
+ function antwoord(){if(my!==qid)return;let d=o.querySelector(".fix");if(!d){d=document.createElement("div");d.className="fix";
+   d.innerHTML=`<div class="big">${euroCentTxt(amt)}</div><button class="ic" aria-label="Luister">${EAR}</button>`;o.appendChild(d);d.querySelector("button").onclick=()=>{if(!REC)speak(euroCent(amt))}}
+  done=true;$("next").classList.remove("hide");speak(euroCent(amt))}
+ function ui(on){rb.classList.toggle("on",on);rb.innerHTML=on?STOP:MIC;rb.setAttribute("aria-label",on?"stop opname":"opnemen")}
+ rb.onclick=async()=>{if(busy)return;
+  if(REC){const r=REC;clearTimeout(r.t);r.mr.stop();return}
+  busy=true;try{speechSynthesis.cancel()}catch(e){}
+  try{const st=await navigator.mediaDevices.getUserMedia({audio:true});
+   if(my!==qid){st.getTracks().forEach(t=>t.stop());return}
+   const mr=new MediaRecorder(st),r={mr,st};
+   mr.onstop=()=>{clearTimeout(r.t);st.getTracks().forEach(t=>t.stop());REC=null;ui(false);setTimeout(antwoord,500)};
+   mr.start();REC=r;ui(true);r.t=setTimeout(()=>{if(REC===r)mr.stop()},8000)}
+  catch(e){if(my===qid){$("fb").className="fb no";$("fb").textContent="De microfoon werkt niet.";antwoord()}}
+  finally{busy=false}}}
+/* 1 euro's: mix van luisteren, bedrag zien en hoeveel kost */
+function euros(){if(!hkBag.length)hkBag=shuf([0,1,2]);const soort=hkBag.pop();if(soort==2)return hoeveel();let v;do{v=pick(ALL)}while(v===lastV);lastV=v;const lis=soort==0;
  $("q").innerHTML=lis?LB:`<div class="tag">${fmtE(v,0)}</div>`;
  if(lis){$("pl").onclick=()=>speak(iname(v));setTimeout(()=>speak(iname(v)),150)}
  $("ask").textContent="Tik op het juiste geld.";const o=$("opts");o.className="mny";
@@ -307,7 +436,7 @@ function showStart(){try{if(typeof stopRec=="function")stopRec();speechSynthesis
  $("ex").classList.add("hide");$("start").classList.remove("hide");[...$("md").children].forEach(b=>b.setAttribute("aria-pressed","false"))}
 function showEx(){$("start").classList.add("hide");$("ex").classList.remove("hide")}
 $("hm").onclick=showStart;
-function newQ(){done=false;$("fb").textContent="";$("fb").className="fb";$("next").classList.add("hide");const o=$("opts");o.innerHTML="";o.className="";$("q").className="q"+(mode=="euros"||mode=="betalen"?" cp":"");RUN[mode]();score()}
+function newQ(){stopRec();done=false;$("fb").textContent="";$("fb").className="fb";$("next").classList.add("hide");const o=$("opts");o.innerHTML="";o.className="";$("q").className="q"+(mode=="euros"||mode=="betalen"?" cp":"");RUN[mode]();score()}
 function score(){$("score").textContent=total?`juist: ${good} van ${total}`:""}
 function setState(l,m){showEx();lvl=l;mode=m;good=0;total=0;lastV=null;save();$("lv").style.display=mode=="euros"?"none":"";
  [...$("lv").children].forEach((b,i)=>b.setAttribute("aria-pressed",i+1==lvl));
@@ -315,7 +444,36 @@ function setState(l,m){showEx();lvl=l;mode=m;good=0;total=0;lastV=null;save();$(
 MODES.forEach(m=>{const b=document.createElement("button");b.className="mb";b.dataset.m=m[0];b.innerHTML=`<svg viewBox="0 0 64 40" aria-hidden="true">${m[2]}</svg><span>${m[1]}</span>`;b.onclick=()=>setState(lvl,m[0]);$("md").appendChild(b)});
 for(let i=1;i<=5;i++){const b=document.createElement("button");b.textContent=i;b.setAttribute("aria-label","Niveau "+i);b.onclick=()=>setState(i,mode);$("lv").appendChild(b)}
 $("next").onclick=newQ;
-$("sb").onclick=()=>{snd=!snd;save();sndUi();if(snd)beep(true)};sndUi();
+/* v4: volledig scherm */
+(function(){
+const b=$("fs"),d=document.documentElement,req=d.requestFullscreen||d.webkitRequestFullscreen,exit=document.exitFullscreen||document.webkitExitFullscreen;
+if(!req)return;b.classList.add("can");
+const on=()=>!!(document.fullscreenElement||document.webkitFullscreenElement);
+const ico=p=>'<svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="'+p+'"/></svg>';
+const OUT=ico("M3 8V3h5M3 3l6 6M16 3h5v5M21 3l-6 6M3 16v5h5M3 21l6-6M21 16v5h-5M21 21l-6-6");
+const IN=ico("M9 4v5H4M9 9L3 3M15 4v5h5M15 9l6-6M4 15h5v5M9 15l-6 6M20 15h-5v5M15 15l6 6");
+function ui(){b.innerHTML=on()?IN:OUT;b.setAttribute("aria-label",on()?"volledig scherm verlaten":"volledig scherm")}
+b.onclick=async()=>{try{await(on()?exit.call(document):req.call(d))}catch(e){}};
+document.addEventListener("fullscreenchange",ui);document.addEventListener("webkitfullscreenchange",ui);ui();
+})();
+/* v2 */
+(function(){
+const B=document.body,md=$("md"),chip=$("chip"),rot=$("rot"),nx=$("next");
+const SCR='<svg width="28" height="24" viewBox="0 0 28 24" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="M2 0h24a2 2 0 0 1 2 2v15a2 2 0 0 1-2 2H2a2 2 0 0 1-2-2V2a2 2 0 0 1 2-2zM2 2v14h24V2zM11 19h6v2h3v3H8v-3h3z"/></svg>';
+const PHN='<svg width="17" height="30" viewBox="0 0 17 30" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="M2 0h13a2 2 0 0 1 2 2v26a2 2 0 0 1-2 2H2a2 2 0 0 1-2-2V2a2 2 0 0 1 2-2zM2 4v21h13V4zM6 1.500v1h5v-1z"/></svg>';
+function sync(){const a=md.querySelector('[aria-pressed="true"]');B.classList.toggle("inex",!!a);chip.innerHTML=a?a.innerHTML:""}
+new MutationObserver(sync).observe(md,{subtree:true,attributes:true,attributeFilter:["aria-pressed"]});sync();
+function ui(){const w=B.classList.contains("wide");rot.innerHTML=w?PHN:SCR;rot.setAttribute("aria-label",w?"staand scherm":"liggend scherm")}
+rot.onclick=async()=>{const w=B.classList.toggle("wide");ui();try{const d=document.documentElement;
+ if(w){if(matchMedia("(pointer:coarse)").matches){if(d.requestFullscreen&&!document.fullscreenElement)await d.requestFullscreen();await screen.orientation.lock("landscape")}}
+ else{if(screen.orientation&&screen.orientation.unlock)screen.orientation.unlock();if(document.fullscreenElement)await document.exitFullscreen()}}catch(e){}};
+ui();
+let t;function show(){clearTimeout(t);t=setTimeout(()=>{if(!nx.classList.contains("hide")&&nx.offsetParent)nx.scrollIntoView({block:"nearest",behavior:"smooth"})},400)}
+new MutationObserver(show).observe(nx,{attributes:true,attributeFilter:["class"]});
+if(window.ResizeObserver)new ResizeObserver(show).observe($("ex"));
+nx.addEventListener("click",()=>scrollTo(0,0));
+md.addEventListener("click",()=>scrollTo(0,0));
+})();
 try{speechSynthesis.getVoices()}catch(e){}
 showStart();
 if("serviceWorker"in navigator)navigator.serviceWorker.register("sw.js").catch(()=>{});
