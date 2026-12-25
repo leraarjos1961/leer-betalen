@@ -356,7 +356,7 @@ function bijna(a,b){let r=[...Array(b.length+1).keys()];for(let i=1;i<=a.length;
 function gehoord(rb,tekst,c){const d=document.createElement("div");d.className="duim hint";d.textContent=tekst?`gehoord: “${tekst.trim()}”`+(c>0?` (${Math.round(c*100)}%)`:""):"niets gehoord, probeer opnieuw";rb.parentNode.appendChild(d)}
 const ZEKER=.4;
 /* Engelse woorden tellen niet: de gebruiker oefent Nederlands */
-const ENGELS=/\b(zero|one|two|three|four|five|six|seven|eight|nine|ten|eleven|twelve|thirteen|fourteen|fifteen|sixteen|seventeen|eighteen|nineteen|twenty|thirty|forty|fourty|fifty|sixty|seventy|eighty|ninety|hundred|thousand|million|clock|quarter|past)\b/i;
+const ENGELS=/\b(zero|one|two|three|four|five|six|seven|eight|nine|ten|eleven|twelve|thirteen|fourteen|fifteen|sixteen|seventeen|eighteen|nineteen|twenty|thirty|forty|fourty|fifty|sixty|seventy|eighty|ninety|hundred|thousand|million|clock|oclock|quarter|past|hour|hours|minutes|point)\b/i;
 function luister(rb,ui,klaar,goed,lang,doel){if(SRA){try{SRA.abort()}catch(e){}SRA=null}if(!SR||srStuk)return;const gewoon=rb.onclick;let mis=0;
  rb.onclick=()=>{if(srStuk)return gewoon();if(SRA){SRA.stop();return}
   try{speechSynthesis.cancel()}catch(e){}
@@ -367,7 +367,7 @@ function luister(rb,ui,klaar,goed,lang,doel){if(SRA){try{SRA.abort()}catch(e){}S
    const opnieuw=(m="Herhaal alstublieft.")=>{$("fb").className="fb no";$("fb").textContent=m;speak(m);$("next").classList.remove("hide")};
    if(!res.length)return opnieuw();
    const alt=[0,1,2,3,4].map(k=>res.map(x=>(x[k]||x[0]).transcript).join(" ")),c=res[0].isFinal===false?0:res[0][0].confidence;
-   if(ENGELS.test(alt[0])){gehoord(rb,alt[0],c);return opnieuw("Zeg het in het Nederlands.")}
+   if(ENGELS.test(alt[0])||(alt.some(a=>ENGELS.test(a))&&!alt.some(a=>!ENGELS.test(a)&&goed(a)))){gehoord(rb,alt[0],c);return opnieuw("Zeg het in het Nederlands.")}
    let n=res.length&&alt.some(a=>goed(a))?(c>0&&c<ZEKER?1:2):0;
    if(!n&&res.length&&doel&&!/\d/.test(alt[0])&&bijna(plat(alt[0]),plat(doel())))n=1;
    if(!n&&((c>0&&c<ZEKER)||!/\d|twee|drie|vier|vijf|zes|zev|zeuv|acht|neg|tien|tig|elf|twaalf|nul|één|\been\b|half|kwart|uur|euro|cent|honderd|duizend|miljoen/i.test(alt.join(" ")))){gehoord(rb,alt[0],c);return opnieuw()}
