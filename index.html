@@ -353,7 +353,7 @@ const plat=s=>String(s).toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/
 function duim(rb,n){const d=document.createElement("img");d.className="duim";d.src=DUIM[n][0];d.alt=DUIM[n][1];
  d.style.cssText="display:block;height:68px;width:auto;margin-top:8px";rb.parentNode.appendChild(d)}
 function bijna(a,b){let r=[...Array(b.length+1).keys()];for(let i=1;i<=a.length;i++){let p=r[0];r[0]=i;for(let j=1;j<=b.length;j++){const o=r[j];r[j]=Math.min(r[j]+1,r[j-1]+1,p+(a[i-1]==b[j-1]?0:1));p=o}}return r[b.length]<=Math.max(1,Math.floor(b.length*.15))}
-function gehoord(rb,tekst,c){const d=document.createElement("div");d.className="duim hint";d.textContent=tekst?`gehoord: “${tekst.trim()}”`+(c>0?` (${Math.round(c*100)}%)`:""):"niets gehoord";rb.parentNode.appendChild(d)}
+function gehoord(rb,tekst,c){const d=document.createElement("div");d.className="duim hint";d.textContent=tekst?`gehoord: “${tekst.trim()}”`+(c>0?` (${Math.round(c*100)}%)`:""):"niets gehoord, probeer opnieuw";rb.parentNode.appendChild(d)}
 const ZEKER=.4;
 function luister(rb,ui,klaar,goed,lang,doel){if(SRA){try{SRA.abort()}catch(e){}SRA=null}if(!SR||srStuk)return;const gewoon=rb.onclick;
  rb.onclick=()=>{if(srStuk)return gewoon();if(SRA){SRA.stop();return}
@@ -365,7 +365,7 @@ function luister(rb,ui,klaar,goed,lang,doel){if(SRA){try{SRA.abort()}catch(e){}S
    const alt=[0,1,2,3,4].map(k=>res.map(x=>(x[k]||x[0]).transcript).join(" ")),c=res.length?res[0][0].confidence:0;
    let n=res.length&&alt.some(a=>goed(a))?(c>0&&c<ZEKER?1:2):0;
    if(!n&&res.length&&doel&&!/\d/.test(alt[0])&&bijna(plat(alt[0]),plat(doel())))n=1;
-   $("fb").textContent="";duim(rb,n);gehoord(rb,alt[0],c);klaar()};
+   $("fb").textContent="";if(res.length)duim(rb,n);gehoord(rb,alt[0],c);klaar()};
   try{r=new SR();r.lang="nl-BE";r.maxAlternatives=5;r.continuous=!!lang;r.interimResults=false;
    r.onaudiostart=()=>hoorde=true;r.onresult=e=>{for(let i=e.resultIndex;i<e.results.length;i++)res[i]=e.results[i]};
    r.onerror=e=>fout=e.error;r.onend=eind;r.start();SRA=r;ui(true);
