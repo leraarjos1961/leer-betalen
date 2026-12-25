@@ -352,16 +352,20 @@ const DUIM=[["data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAKAAAACMCAYAAAD7oaJg
 const plat=s=>String(s).toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/\ben\b/g,"").replace(/[^a-z0-9]/g,"");
 function duim(rb,n){const d=document.createElement("img");d.className="duim";d.src=DUIM[n][0];d.alt=DUIM[n][1];
  d.style.cssText="display:block;height:68px;width:auto;margin-top:8px";rb.parentNode.appendChild(d)}
-function luister(rb,ui,klaar,goed,lang){if(SRA){try{SRA.abort()}catch(e){}SRA=null}if(!SR||srStuk)return;const gewoon=rb.onclick;
+function bijna(a,b){let r=[...Array(b.length+1).keys()];for(let i=1;i<=a.length;i++){let p=r[0];r[0]=i;for(let j=1;j<=b.length;j++){const o=r[j];r[j]=Math.min(r[j]+1,r[j-1]+1,p+(a[i-1]==b[j-1]?0:1));p=o}}return r[b.length]<=Math.max(1,Math.floor(b.length*.15))}
+function gehoord(rb,tekst,c){const d=document.createElement("div");d.className="duim hint";d.textContent=tekst?`gehoord: “${tekst.trim()}”`+(c>0?` (${Math.round(c*100)}%)`:""):"niets gehoord";rb.parentNode.appendChild(d)}
+const ZEKER=.4;
+function luister(rb,ui,klaar,goed,lang,doel){if(SRA){try{SRA.abort()}catch(e){}SRA=null}if(!SR||srStuk)return;const gewoon=rb.onclick;
  rb.onclick=()=>{if(srStuk)return gewoon();if(SRA){SRA.stop();return}
   try{speechSynthesis.cancel()}catch(e){}
-  rb.parentNode.querySelector(".duim")?.remove();
+  rb.parentNode.querySelectorAll(".duim").forEach(x=>x.remove());
   let r,fout="",hoorde=false,af=false,t,w;const res=[];
   const eind=()=>{if(af)return;af=true;clearTimeout(t);clearTimeout(w);if(SRA===r)SRA=null;ui(false);if(!rb.isConnected||fout=="aborted")return;
    if((fout&&fout!="no-speech")||(!res.length&&!hoorde&&!fout)){srStuk=true;rb.onclick=gewoon;$("fb").className="fb no";$("fb").textContent="Beoordelen lukt nu niet. Neem opnieuw op.";return}
    const alt=[0,1,2,3,4].map(k=>res.map(x=>(x[k]||x[0]).transcript).join(" ")),c=res.length?res[0][0].confidence:0;
-   const n=!res.length?0:goed(alt[0])&&!(c>0&&c<.55)?2:alt.some(a=>goed(a))?1:0;
-   $("fb").textContent="";duim(rb,n);klaar()};
+   let n=res.length&&alt.some(a=>goed(a))?(c>0&&c<ZEKER?1:2):0;
+   if(!n&&res.length&&doel&&!/\d/.test(alt[0])&&bijna(plat(alt[0]),plat(doel())))n=1;
+   $("fb").textContent="";duim(rb,n);gehoord(rb,alt[0],c);klaar()};
   try{r=new SR();r.lang="nl-BE";r.maxAlternatives=5;r.continuous=!!lang;r.interimResults=false;
    r.onaudiostart=()=>hoorde=true;r.onresult=e=>{for(let i=e.resultIndex;i<e.results.length;i++)res[i]=e.results[i]};
    r.onerror=e=>fout=e.error;r.onend=eind;r.start();SRA=r;ui(true);
@@ -417,7 +421,7 @@ function hoeveel(){let it,kled,i;do{kled=Math.random()<.4;const L=kled?HKK:HKW;i
    mr.start();REC=r;ui(true);r.t=setTimeout(()=>{if(REC===r)mr.stop()},8000)}
   catch(e){if(my===qid){$("fb").className="fb no";$("fb").textContent="De microfoon werkt niet.";antwoord()}}
   finally{busy=false}}
- luister(rb,ui,antwoord,s=>goedGeld(amt,s),false);
+ luister(rb,ui,antwoord,s=>goedGeld(amt,s),false,()=>euroCent(amt));
 }
 /* 1 euro's: mix van luisteren, bedrag zien en hoeveel kost */
 function euros(){if(!hkBag.length)hkBag=shuf([0,1,2]);const soort=hkBag.pop();if(soort==2)return hoeveel();let v;do{v=pick(ALL)}while(v===lastV);lastV=v;const lis=soort==0;
