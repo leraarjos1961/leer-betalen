@@ -358,10 +358,11 @@ const ZEKER=.4;
 function luister(rb,ui,klaar,goed,lang,doel){if(SRA){try{SRA.abort()}catch(e){}SRA=null}if(!SR||srStuk)return;const gewoon=rb.onclick;
  rb.onclick=()=>{if(srStuk)return gewoon();if(SRA){SRA.stop();return}
   try{speechSynthesis.cancel()}catch(e){}
-  rb.parentNode.querySelectorAll(".duim").forEach(x=>x.remove());
+  rb.parentNode.querySelectorAll(".duim").forEach(x=>x.remove());$("fb").textContent="";
   let r,fout="",hoorde=false,af=false,t,w;const res=[];
   const eind=()=>{if(af)return;af=true;clearTimeout(t);clearTimeout(w);if(SRA===r)SRA=null;ui(false);if(!rb.isConnected||fout=="aborted")return;
    if((fout&&fout!="no-speech")||(!res.length&&!hoorde&&!fout)){srStuk=true;rb.onclick=gewoon;$("fb").className="fb no";$("fb").textContent="Beoordelen lukt nu niet. Neem opnieuw op.";return}
+   if(!res.length){$("fb").className="fb no";$("fb").textContent="Herhaal alstublieft.";speak("Herhaal alstublieft.");return}
    const alt=[0,1,2,3,4].map(k=>res.map(x=>(x[k]||x[0]).transcript).join(" ")),c=res.length?res[0][0].confidence:0;
    let n=res.length&&alt.some(a=>goed(a))?(c>0&&c<ZEKER?1:2):0;
    if(!n&&res.length&&doel&&!/\d/.test(alt[0])&&bijna(plat(alt[0]),plat(doel())))n=1;
