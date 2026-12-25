@@ -355,6 +355,8 @@ function duim(rb,n){const d=document.createElement("img");d.className="duim";d.s
 function bijna(a,b){let r=[...Array(b.length+1).keys()];for(let i=1;i<=a.length;i++){let p=r[0];r[0]=i;for(let j=1;j<=b.length;j++){const o=r[j];r[j]=Math.min(r[j]+1,r[j-1]+1,p+(a[i-1]==b[j-1]?0:1));p=o}}return r[b.length]<=Math.max(1,Math.floor(b.length*.15))}
 function gehoord(rb,tekst,c){const d=document.createElement("div");d.className="duim hint";d.textContent=tekst?`gehoord: “${tekst.trim()}”`+(c>0?` (${Math.round(c*100)}%)`:""):"niets gehoord, probeer opnieuw";rb.parentNode.appendChild(d)}
 const ZEKER=.4;
+/* Engelse woorden tellen niet: de gebruiker oefent Nederlands */
+const ENGELS=/\b(zero|one|two|three|four|five|six|seven|eight|nine|ten|eleven|twelve|thirteen|fourteen|fifteen|sixteen|seventeen|eighteen|nineteen|twenty|thirty|forty|fourty|fifty|sixty|seventy|eighty|ninety|hundred|thousand|million|clock|quarter|past)\b/i;
 function luister(rb,ui,klaar,goed,lang,doel){if(SRA){try{SRA.abort()}catch(e){}SRA=null}if(!SR||srStuk)return;const gewoon=rb.onclick;let mis=0;
  rb.onclick=()=>{if(srStuk)return gewoon();if(SRA){SRA.stop();return}
   try{speechSynthesis.cancel()}catch(e){}
@@ -362,9 +364,10 @@ function luister(rb,ui,klaar,goed,lang,doel){if(SRA){try{SRA.abort()}catch(e){}S
   let r,fout="",hoorde=false,af=false,t,w;const res=[];
   const eind=()=>{if(af)return;af=true;clearTimeout(t);clearTimeout(w);if(SRA===r)SRA=null;ui(false);if(!rb.isConnected)return;
    if(["not-allowed","service-not-allowed","audio-capture","network","language-not-supported","start"].includes(fout)){srStuk=true;rb.onclick=gewoon;$("fb").className="fb no";$("fb").textContent="Beoordelen lukt nu niet. Neem opnieuw op.";return}
-   const opnieuw=()=>{$("fb").className="fb no";$("fb").textContent="Herhaal alstublieft.";speak("Herhaal alstublieft.");$("next").classList.remove("hide")};
+   const opnieuw=(m="Herhaal alstublieft.")=>{$("fb").className="fb no";$("fb").textContent=m;speak(m);$("next").classList.remove("hide")};
    if(!res.length)return opnieuw();
    const alt=[0,1,2,3,4].map(k=>res.map(x=>(x[k]||x[0]).transcript).join(" ")),c=res[0].isFinal===false?0:res[0][0].confidence;
+   if(ENGELS.test(alt[0])){gehoord(rb,alt[0],c);return opnieuw("Zeg het in het Nederlands.")}
    let n=res.length&&alt.some(a=>goed(a))?(c>0&&c<ZEKER?1:2):0;
    if(!n&&res.length&&doel&&!/\d/.test(alt[0])&&bijna(plat(alt[0]),plat(doel())))n=1;
    if(!n&&((c>0&&c<ZEKER)||!/\d|twee|drie|vier|vijf|zes|zev|zeuv|acht|neg|tien|tig|elf|twaalf|nul|één|\been\b|half|kwart|uur|euro|cent|honderd|duizend|miljoen/i.test(alt.join(" ")))){gehoord(rb,alt[0],c);return opnieuw()}
