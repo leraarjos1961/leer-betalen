@@ -230,6 +230,13 @@ h1{margin:0;flex:0 1 auto}
 @media(max-width:600px){#side{flex-direction:row;align-items:center;gap:4px}#side .shp{width:64px;height:24px}header,.inex header{gap:6px}#chip{flex:0 1 auto;min-width:0;white-space:normal}h1{font-size:1.1rem}}
 /* zeer smal scherm */
 @media(max-width:340px){.inex #side .shp{display:none}}
+
+/* avatar helemaal onderaan op het startscherm */
+body:has(#start:not(.hide)){padding-bottom:env(safe-area-inset-bottom)}
+body:has(#start:not(.hide)) main{display:flex;flex-direction:column;min-height:calc(100dvh - env(safe-area-inset-top) - env(safe-area-inset-bottom))}
+#start:not(.hide){flex:1 0 auto;min-height:0}
+#start .fbkw{margin-top:auto;padding-bottom:5px}
+@media(orientation:landscape) and (min-width:1400px) and (min-height:750px){body.wide:has(#start:not(.hide)) main{min-height:calc(100dvh/1.3)}}
 </style>
 </head>
 <body>
@@ -466,9 +473,9 @@ function winkelen(){const n=[6,7,8,8,8][lvl-1],m=lvl<3?lvl+2:3+rnd(3),ks=shuf(KE
 /* 6 wisselgeld */
 const NT=[0,[500,1000],[500,1000,2000],[500,1000,2000,5000],[500,1000,2000,5000,10000],[500,1000,2000,5000,10000,50000]];
 const TW=[0,[1,2,5,10,20,50,100,200,500],[1,2,5,10,20,50,100,200,500,1000],[1,2,5,10,20,50,100,200,500,1000,2000],[1,2,5,10,20,50,100,200,500,1000,2000,5000],[1,2,5,10,20,50,100,200,500,1000,2000,5000,10000,20000]];
-function wissel(){const n=pick(NT[lvl]),mx=Math.min(n-50,[0,500,1000,2000,5000,20000][lvl]),ch=5*(1+rnd(Math.floor(mx/5))),p=n-ch;
- $("q").innerHTML=`<div class="lbl">het kost</div><div class="tag">${fmtE(p,1)}</div><div class="lbl">ik betaal:</div><div class="mny">${item(n)}</div>`;
- $("ask").textContent="ik krijg terug:";const o=$("opts");if(Math.random()<.5)typeUi(o,ch,true);else layUi(o,ch,TW[lvl])}
+function wissel(){const n=pick(NT[lvl]),st=[0,100,50,10,5,5][lvl],mx=Math.min(n-st,[0,500,1000,2000,5000,20000][lvl]),ch=st*(1+rnd(Math.floor(mx/st))),p=n-ch;
+ $("q").innerHTML=`<div class="lbl">het kost</div><div class="tag">${fmtE(p,lvl>1)}</div><div class="lbl">ik betaal:</div><div class="mny">${item(n)}</div>`;
+ $("ask").textContent="ik krijg terug:";const o=$("opts");if(Math.random()<.5)typeUi(o,ch,lvl>1);else layUi(o,ch,TW[lvl].filter(v=>lvl>3||v>=st))}
 const RUN={euros,tellen,betalen,kasticket,winkelen,wissel};
 function showStart(){try{if(typeof stopRec=="function")stopRec();speechSynthesis.cancel()}catch(e){}
  $("ex").classList.add("hide");$("start").classList.remove("hide");[...$("md").children].forEach(b=>b.setAttribute("aria-pressed","false"))}
